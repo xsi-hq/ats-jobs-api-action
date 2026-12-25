@@ -1,0 +1,20 @@
+name: Fetch company jobs
+on:
+  workflow_dispatch:
+
+jobs:
+  jobs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: jobs
+        uses: xsi-hq/ats-jobs-api-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          companies: |
+            greenhouse:anthropic
+          max-jobs-per-company: '10'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ats-jobs
+          path: ats-jobs

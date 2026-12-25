@@ -1,0 +1,82 @@
+name: Career Site Jobs API (Apify)
+description: Return live job postings from company career sites with the xsi/ats-jobs-api Apify Actor.
+author: xsi
+branding:
+  icon: briefcase
+  color: blue
+inputs:
+  apify-token:
+    description: Apify API token of the account that runs and pays for the Actor (pay per event on Apify).
+    required: true
+  companies:
+    description: Career-site links, ats:slug values or bare slugs, one per line. Example greenhouse:anthropic. Optional if company-presets is set.
+    required: false
+    default: ''
+  company-presets:
+    description: Optional curated lists, one per line or comma-separated. ai-labs-and-ai-apps, developer-tools-and-saas, europe-ai.
+    required: false
+    default: ''
+  output-dir:
+    description: Directory where results.json, jobs.json and jobs.md are written.
+    required: false
+    default: ats-jobs
+  keywords:
+    description: Optional keywords, one per line. A job is kept if its title contains at least one.
+    required: false
+    default: ''
+  locations:
+    description: Optional locations, one per line.
+    required: false
+    default: ''
+  max-jobs-per-company:
+    description: Maximum job rows returned per company, from 1 to 100000. Schema default is 1000.
+    required: false
+    default: '1000'
+  max-jobs:
+    description: Hard stop for job rows in the whole run, from 1 to 1000000.
+    required: false
+    default: '100000'
+  max-charge-usd:
+    description: Maximum amount in USD the Actor run may charge to the Apify account, at least 0.01.
+    required: false
+    default: '1'
+  timeout-seconds:
+    description: Maximum time to wait for the Actor run, from 30 to 3600 seconds.
+    required: false
+    default: '600'
+outputs:
+  job-count:
+    description: Number of job rows written to jobs.json.
+    value: ${{ steps.extract.outputs.job-count }}
+  status-count:
+    description: Number of free company status rows.
+    value: ${{ steps.extract.outputs.status-count }}
+  results-json:
+    description: Path of results.json, every dataset row returned by the Actor.
+    value: ${{ steps.extract.outputs.results-json }}
+  jobs-json:
+    description: Path of jobs.json, the job rows only.
+    value: ${{ steps.extract.outputs.jobs-json }}
+  jobs-md:
+    description: Path of jobs.md, the Markdown cards when the Actor returned them.
+    value: ${{ steps.extract.outputs.jobs-md }}
+  output-dir:
+    description: Directory containing the result files.
+    value: ${{ steps.extract.outputs.output-dir }}
+runs:
+  using: composite
+  steps:
+    - id: extract
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify-token }}
+        INPUT_COMPANIES: ${{ inputs.companies }}
+        INPUT_COMPANY_PRESETS: ${{ inputs.company-presets }}
+        INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
+        INPUT_KEYWORDS: ${{ inputs.keywords }}
+        INPUT_LOCATIONS: ${{ inputs.locations }}
+        INPUT_MAX_JOBS_PER_COMPANY: ${{ inputs.max-jobs-per-company }}
+        INPUT_MAX_JOBS: ${{ inputs.max-jobs }}
+        INPUT_MAX_CHARGE_USD: ${{ inputs.max-charge-usd }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout-seconds }}
+      run: node "${{ github.action_path }}/scripts/extract.mjs"
