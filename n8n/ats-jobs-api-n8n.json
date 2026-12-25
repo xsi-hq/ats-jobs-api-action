@@ -1,0 +1,91 @@
+{
+  "name": "Career Site Jobs with xsi/ats-jobs-api on Apify",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "1"
+            },
+            {
+              "name": "timeout",
+              "value": "300"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.APIFY_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\n    \"greenhouse:anthropic\"\n  ],\n  \"keywords\": [\n    \"engineer\"\n  ],\n  \"maxJobsPerCompany\": 10\n}",
+        "options": {}
+      },
+      "id": "a2",
+      "name": "Run xsi/ats-jobs-api",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Career Site Jobs with xsi/ats-jobs-api on Apify\n\nThis workflow runs the public paid Apify Actor https://apify.com/xsi/ats-jobs-api.\n\nThe buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.\n\nSet the environment variable APIFY_TOKEN in n8n before running. Replace the example company if needed. companies is the live schema field. maxTotalChargeUsd caps the charge.\n\nPublic site: https://xsi-ai.com\nGitHub Action: https://github.com/xsi-hq/ats-jobs-api-action\n\nThis file is an importable workflow. It is not an n8n library listing.",
+        "height": 460,
+        "width": 460
+      },
+      "id": "a3",
+      "name": "Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -500
+      ]
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Run xsi/ats-jobs-api",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
