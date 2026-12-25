@@ -1,0 +1,107 @@
+{
+  "name": "XSI-Ai ats-jobs-api: run the paid Apify Actor xsi/ats-jobs-api with your own Apify token",
+  "summary": "Run the paid Apify Actor xsi/ats-jobs-api from Activepieces with your own Apify token.",
+  "description": "Runs the public paid Apify Actor xsi/ats-jobs-api at https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items with maxTotalChargeUsd=1. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. Replace YOUR_APIFY_TOKEN in the Authorization header of the Send HTTP request step with your own Apify API token, then publish the flow and click Run Flow. Replace the example JSON body if needed. Import: in Activepieces, open Automations, choose Import Flow, and select this file. Public site: https://xsi-ai.com",
+  "pieces": [
+    "@activepieces/piece-manual-trigger",
+    "@activepieces/piece-http"
+  ],
+  "flows": [
+    {
+      "displayName": "XSI-Ai ats-jobs-api: run the paid Apify Actor xsi/ats-jobs-api with your own Apify token",
+      "schemaVersion": null,
+      "notes": [
+        {
+          "id": "xsiNoteatsjobsapi",
+          "content": "Runs the public paid Apify Actor xsi/ats-jobs-api at https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items with maxTotalChargeUsd=1. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. Replace YOUR_APIFY_TOKEN in the Authorization header of the Send HTTP request step with your own Apify API token, then publish the flow and click Run Flow. Replace the example JSON body if needed. Import: in Activepieces, open Automations, choose Import Flow, and select this file. Public site: https://xsi-ai.com",
+          "ownerId": null,
+          "color": "blue",
+          "position": {
+            "x": 0,
+            "y": 260
+          },
+          "size": {
+            "width": 420,
+            "height": 220
+          },
+          "createdAt": "2026-12-25T12:00:00.000Z",
+          "updatedAt": "2026-12-25T12:00:00.000Z"
+        }
+      ],
+      "trigger": {
+        "name": "trigger",
+        "type": "PIECE_TRIGGER",
+        "valid": true,
+        "displayName": "Manual Trigger",
+        "settings": {
+          "pieceName": "@activepieces/piece-manual-trigger",
+          "pieceVersion": "0.0.8",
+          "triggerName": "manual_trigger",
+          "input": {},
+          "propertySettings": {}
+        },
+        "nextAction": {
+          "name": "step_1",
+          "type": "PIECE",
+          "valid": true,
+          "displayName": "Run xsi/ats-jobs-api on Apify",
+          "settings": {
+            "pieceName": "@activepieces/piece-http",
+            "pieceVersion": "0.13.3",
+            "actionName": "send_request",
+            "input": {
+              "method": "POST",
+              "url": "https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items",
+              "headers": {
+                "Authorization": "Bearer YOUR_APIFY_TOKEN",
+                "Content-Type": "application/json"
+              },
+              "queryParams": {
+                "maxTotalChargeUsd": "1",
+                "timeout": "300"
+              },
+              "authType": "NONE",
+              "authFields": {},
+              "body_type": "json",
+              "body": {
+                "data": {
+                  "companies": [
+                    "greenhouse:anthropic"
+                  ],
+                  "keywords": [
+                    "engineer"
+                  ],
+                  "maxJobsPerCompany": 10
+                }
+              },
+              "response_is_binary": false,
+              "use_proxy": false,
+              "timeout": 300,
+              "followRedirects": false,
+              "failureMode": "continue_none"
+            },
+            "propertySettings": {},
+            "errorHandlingOptions": {
+              "continueOnFailure": {
+                "value": false
+              },
+              "retryOnFailure": {
+                "value": false
+              }
+            }
+          },
+          "lastUpdatedDate": "2026-12-25T12:00:00.000Z"
+        },
+        "lastUpdatedDate": "2026-12-25T12:00:00.000Z"
+      },
+      "valid": true
+    }
+  ],
+  "tags": [],
+  "blogUrl": "https://xsi-ai.com",
+  "metadata": {},
+  "author": "XSI-Ai",
+  "categories": [],
+  "type": "SHARED",
+  "status": "PUBLISHED"
+}

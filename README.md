@@ -80,6 +80,10 @@ Importable n8n workflow: [n8n/ats-jobs-api-n8n.json](n8n/ats-jobs-api-n8n.json).
 
 Importable Make blueprint: [make/ats-jobs-api-make.json](make/ats-jobs-api-make.json). In the Make Scenario Builder, open the three dots menu, choose Import blueprint, and select this file. It uses the Make HTTP module to call the public paid Apify Actor [xsi/ats-jobs-api](https://apify.com/xsi/ats-jobs-api) at `https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items` with `maxTotalChargeUsd=1`. Replace `YOUR_APIFY_TOKEN` in the Authorization header with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
 
+## Activepieces flow
+
+Importable Activepieces flow: [activepieces/ats-jobs-api-activepieces.json](activepieces/ats-jobs-api-activepieces.json). In Activepieces, open Automations, choose Import Flow, and select this file. It uses the Activepieces HTTP piece to POST to the public paid Apify Actor [xsi/ats-jobs-api](https://apify.com/xsi/ats-jobs-api) at `https://api.apify.com/v2/acts/xsi~ats-jobs-api/run-sync-get-dataset-items` with `maxTotalChargeUsd=1`. Replace `YOUR_APIFY_TOKEN` in the Authorization header with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
+
 ## License
 
 MIT
