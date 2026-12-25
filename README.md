@@ -1,5 +1,7 @@
 # Career Site Jobs API (Apify)
 
+Product page: https://xsi-hq.github.io/paid-apify-catalog/ats-jobs-api/
+
 GitHub Action that returns live job postings from company career sites and writes `results.json`, `jobs.json` and `jobs.md`, plus a job summary table.
 
 It runs the public Apify Actor [xsi/ats-jobs-api](https://apify.com/xsi/ats-jobs-api): Greenhouse, Lever, Ashby and Workable boards, with keyword and location filters. The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No Base USDC wallet is needed.
