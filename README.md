@@ -4,7 +4,7 @@ Product page: https://xsi-hq.github.io/paid-apify-catalog/ats-jobs-api/
 
 GitHub Action that returns live job postings from company career sites and writes `results.json`, `jobs.json` and `jobs.md`, plus a job summary table.
 
-It runs the public Apify Actor [xsi/ats-jobs-api](https://apify.com/xsi/ats-jobs-api): Greenhouse, Lever, Ashby and Workable boards, with keyword and location filters. The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No Base USDC wallet is needed.
+It runs the public Apify Actor [xsi/ats-jobs-api](https://apify.com/xsi/ats-jobs-api), which searches 395,000+ open jobs on 17,200+ company career sites (counted 26 Dec 2026) across 9 ATS platforms: Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, plus Pinpoint, JazzHR and Breezy pilots. No company list is needed for index search by keyword, location, country, workplace/employment type, department, posting date or published salary; strong European coverage (Personio/Teamtailor/Recruitee), only-new alerts, already-seen jobs free. The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No Base USDC wallet is needed.
 
 ## Usage
 
@@ -63,7 +63,7 @@ Store your Apify API token as a repository secret named `APIFY_TOKEN` (Settings,
 
 ## Price
 
-Pricing is set by the Actor on Apify and can change: see the [pricing page](https://apify.com/xsi/ats-jobs-api/pricing). On the FREE plan, read from the public Apify API on 2026-12-25, one returned job posting costs $0.0025. Jobs removed by filters, already-seen jobs, unknown companies and failed requests are free. One free company status row per company is added on top of the job rows. `max-charge-usd` caps what one run can charge.
+Pricing is set by the Actor on Apify and can change: see the [pricing page](https://apify.com/xsi/ats-jobs-api/pricing). On the FREE plan, read from the public Apify API on 2026-12-26, one returned job posting costs $0.0015 ($1.50 per 1,000 jobs returned, test price until 9 Jan 2027; tiered down to $0.94/1,000 on larger plans). A 20-job try costs at most $0.03. Jobs removed by filters, already-seen jobs, unknown companies and failed requests are free. One free company status row per company is added on top of the job rows. `max-charge-usd` caps what one run can charge.
 
 ## Links
 
