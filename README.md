@@ -4,7 +4,7 @@ Product page: https://xsi-hq.github.io/paid-apify-catalog/ats-jobs-api/
 
 GitHub Action that returns live job postings from company career sites and writes `results.json`, `jobs.json` and `jobs.md`, plus a job summary table.
 
-It runs the public Apify Actor [xsi/ats-jobs-api](https://apify.com/xsi/ats-jobs-api), which searches 395,000+ open jobs on 17,200+ company career sites (counted 26 Dec 2026) across 9 ATS platforms: Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, plus Pinpoint, JazzHR and Breezy pilots. No company list is needed for index search by keyword, location, country, workplace/employment type, department, posting date or published salary; strong European coverage (Personio/Teamtailor/Recruitee), only-new alerts, already-seen jobs free. The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No Base USDC wallet is needed.
+It runs the public Apify Actor [xsi/ats-jobs-api](https://apify.com/xsi/ats-jobs-api), which searches at least 405,000 open jobs on 17,900+ company career sites (counted 26 Dec 2026) across 9 ATS platforms: Greenhouse, Ashby, Personio, Teamtailor, Recruitee, Lever, plus Pinpoint, JazzHR and Breezy pilots. No company list is needed for index search by keyword, location, country, workplace/employment type, department, posting date or published salary; strong European coverage (Personio/Teamtailor/Recruitee), only-new alerts, already-seen jobs free. The Actor is paid per event on Apify and is billed to the Apify account whose token you provide. No Base USDC wallet is needed.
 
 ## Usage
 
